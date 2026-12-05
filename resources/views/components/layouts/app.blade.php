@@ -9,13 +9,17 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-    <x-navbar />
+    <div class="app">
+        <x-navbar />
 
-    <main class="container">
-        <x-alert />
-        {{ $slot }}
-    </main>
+        <div class="main">
+            <main class="container">
+                <x-alert />
+                {{ $slot }}
+            </main>
 
-    <x-footer />
+            <x-footer />
+        </div>
+    </div>
 </body>
 </html>

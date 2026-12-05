@@ -1,26 +1,50 @@
 * { box-sizing: border-box; }
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    min-height: 100vh;
+body { font-family: Arial, sans-serif; margin: 0; }
+
+/* ---- Two-column page: sidebar + main ---- */
+.app { display: flex; min-height: 100vh; }
+.main { flex: 1; display: flex; flex-direction: column; }
+
+/* ---- Sidebar ---- */
+.sidebar {
+    width: 220px;
+    background: #1f2937;
+    padding: 20px 12px;
     display: flex;
     flex-direction: column;
+    gap: 6px;
 }
-.navbar {
-    background: #1f2937;
-    padding: 14px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.sidebar .brand {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    padding: 8px 12px;
+    margin-bottom: 16px;
 }
-.navbar a { color: #ffffff; text-decoration: none; margin-left: 20px; }
-.navbar .brand { font-weight: bold; font-size: 18px; margin-left: 0; }
-.navbar a.active { border-bottom: 2px solid #ffffff; }
-.container { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 24px; }
+.side-link {
+    color: #d1d5db;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+}
+.side-link:hover { background: #374151; color: #ffffff; }
+.side-link.active { background: #2563eb; color: #ffffff; }
+
+.side-bottom { margin-top: auto; }
+.side-user { color: #ffffff; padding: 8px 12px; }
+.side-user small { color: #9ca3af; }
+.side-logout { width: 100%; margin-top: 8px; }
+
+/* ---- Content ---- */
+.container { flex: 1; width: 100%; max-width: 960px; padding: 24px; }
 .footer { background: #f3f4f6; color: #555555; text-align: center; padding: 16px; font-size: 14px; }
+
+/* ---- Buttons, alerts, tables, forms ---- */
 .btn {
     background: #2563eb; color: #ffffff; border: 0; border-radius: 4px;
     padding: 8px 14px; text-decoration: none; cursor: pointer; font-size: 14px;
+    display: inline-block;
 }
 .alert { padding: 10px 14px; margin-bottom: 16px; border-radius: 4px; }
 .alert-success { background: #e6f4ea; color: #137333; }
@@ -30,6 +54,7 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .form-group label { display: block; margin-bottom: 4px; }
 .form-group input[type="text"],
 .form-group input[type="email"],
+.form-group input[type="password"],
 .form-group input[type="date"],
 .form-group input[type="number"],
 .form-group select,

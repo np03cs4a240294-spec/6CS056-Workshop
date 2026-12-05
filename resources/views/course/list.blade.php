@@ -8,6 +8,7 @@
             <tr>
                 <th>ID</th>
                 <th>Name</th>
+                <th>Owner</th>
                 <th>Duration</th>
                 <th>Fee</th>
                 <th>Difficulty</th>
@@ -20,6 +21,7 @@
                 <tr>
                     <td>{{ $course->id }}</td>
                     <td>{{ $course->name }}</td>
+                    <td>{{ $course->user->name }}</td>
                     <td>{{ $course->duration }} weeks</td>
                     <td>{{ number_format($course->fee, 2) }}</td>
                     <td>{{ $course->difficulty }}</td>
@@ -32,7 +34,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7">No courses found.</td>
+                    <td colspan="8">No courses found.</td>
                 </tr>
             @endforelse
         </tbody>
