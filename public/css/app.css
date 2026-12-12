@@ -62,3 +62,36 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .form-group.checkbox label { display: inline; }
 .error { color: #c5221f; font-size: 14px; margin: 4px 0 0; }
 .inline-form { display: inline; }
+
+/* Spacing around the heading, search and table */
+.toolbar { margin-bottom: 20px; }
+.toolbar h1 { margin: 0; }
+.search-box { margin-top: 16px; max-width: 620px; }
+.search-box input[type="search"] { height: 42px; box-sizing: border-box; }
+.search-box .btn { height: 42px; padding: 0 18px; display: inline-flex; align-items: center; }
+.search-meta { margin: 14px 0; }
+.card { margin-top: 4px; }
+
+/* Action buttons: View, Edit and Delete on one neat line */
+.table-modern td.actions { white-space: nowrap; }
+.table-modern td.actions a,
+.table-modern td.actions form,
+.table-modern td.actions button {
+    display: inline-block;
+    vertical-align: middle;
+}
+.table-modern td.actions a {
+    margin-right: 14px;
+    line-height: 1;
+}
+.table-modern td.actions form {
+    margin: 0;
+    margin-left: 0;
+}
+.table-modern td.actions .btn-danger {
+    padding: 7px 14px;
+    font-size: 14px;
+    line-height: 1;
+    border-radius: 6px;
+    cursor: pointer;
+}

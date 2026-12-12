@@ -6,9 +6,7 @@ use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
 // Public
-Route::get('/', function () {
-    return redirect()->route('courses.index');
-});
+Route::redirect('/', '/courses');
 
 // Only for people who are NOT logged in
 Route::middleware('guest')->group(function () {
@@ -23,6 +21,11 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    // Course search (must come before Route::resource('courses'))
+    Route::get('courses/search', [CourseController::class, 'search'])->name('courses.search');
     Route::resource('courses', CourseController::class);
+
+    // Student page and data (must come before Route::resource('students'))
+    Route::get('students/data', [StudentController::class, 'data'])->name('students.data');
     Route::resource('students', StudentController::class);
 });
