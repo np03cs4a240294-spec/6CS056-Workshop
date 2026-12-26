@@ -1,24 +1,31 @@
-<x-layouts.app>
-    <div class="toolbar">
-        <h1>Students</h1>
-        <a href="{{ route('students.create') }}" class="btn">Create Student</a>
+<x-layouts.app title="Students">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Students</h1>
+            <p class="mt-1 text-sm text-gray-500">Search and browse all students.</p>
+        </div>
+        <a href="{{ route('students.create') }}"
+           class="inline-flex cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+            Create Student
+        </a>
     </div>
 
-    <form class="search-box" role="search" onsubmit="event.preventDefault()">
-        <input type="search" id="student-search" placeholder="Search students..." autocomplete="off">
+    <form role="search" class="mt-6" onsubmit="event.preventDefault()">
+        <input type="search" id="student-search" placeholder="Search students..." autocomplete="off"
+               class="block w-full max-w-md rounded-md border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
     </form>
 
-    <p id="student-meta" class="search-meta"></p>
+    <p id="student-meta" class="mt-3 mb-3 text-sm text-gray-500"></p>
 
-    <div class="card">
-        <table class="table-modern">
-            <thead>
+    <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
+        <table class="w-full min-w-[600px] text-left text-sm">
+            <thead class="bg-gray-50">
                 <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Actions</th>
+                    <th class="whitespace-nowrap px-4 py-3 font-semibold text-gray-600">ID</th>
+                    <th class="whitespace-nowrap px-4 py-3 font-semibold text-gray-600">Name</th>
+                    <th class="whitespace-nowrap px-4 py-3 font-semibold text-gray-600">Email</th>
+                    <th class="whitespace-nowrap px-4 py-3 font-semibold text-gray-600">Phone</th>
+                    <th class="whitespace-nowrap px-4 py-3 font-semibold text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody id="student-table-body">
@@ -27,10 +34,17 @@
         </table>
     </div>
 
-    <div id="student-pagination" class="pagination">
-        <button type="button" id="student-previous" class="btn btn-light" disabled>Previous</button>
-        <span id="student-page">Page 1</span>
-        <button type="button" id="student-next" class="btn btn-light">Next</button>
+    <div id="student-pagination" class="mt-4 flex items-center justify-between gap-3">
+        <button type="button" id="student-previous"
+                class="inline-flex cursor-pointer items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled>
+            Previous
+        </button>
+        <span id="student-page" class="text-sm text-gray-600">Page 1</span>
+        <button type="button" id="student-next"
+                class="inline-flex cursor-pointer items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50">
+            Next
+        </button>
     </div>
 
     <script>
@@ -55,19 +69,19 @@
 
         function renderStudents(data) {
             if (data.students.length === 0) {
-                return '<tr><td colspan="5">No students found.</td></tr>';
+                return '<tr><td colspan="5" class="px-4 py-6 text-center text-gray-500">No students found.</td></tr>';
             }
 
             return data.students.map(function (student) {
                 return `
-                    <tr>
-                        <td>${escapeHtml(student.id)}</td>
-                        <td>${escapeHtml(student.name)}</td>
-                        <td>${escapeHtml(student.email)}</td>
-                        <td>${escapeHtml(student.phone)}</td>
-                        <td class="actions">
-                            <a href="/students/${student.id}">View</a>
-                            <a href="/students/${student.id}/edit">Edit</a>
+                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                        <td class="px-4 py-3 text-gray-700">${escapeHtml(student.id)}</td>
+                        <td class="px-4 py-3 text-gray-900 font-medium">${escapeHtml(student.name)}</td>
+                        <td class="px-4 py-3 text-gray-700">${escapeHtml(student.email)}</td>
+                        <td class="px-4 py-3 text-gray-700">${escapeHtml(student.phone)}</td>
+                        <td class="whitespace-nowrap px-4 py-3">
+                            <a href="/students/${student.id}" class="mr-3 text-blue-600 hover:underline">View</a>
+                            <a href="/students/${student.id}/edit" class="mr-3 text-blue-600 hover:underline">Edit</a>
                         </td>
                     </tr>
                 `;
@@ -117,7 +131,7 @@
                     return;
                 }
                 studentMeta.textContent = '';
-                studentTableBody.innerHTML = '<tr><td colspan="5">Could not load students. Please try again.</td></tr>';
+                studentTableBody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-red-600">Could not load students. Please try again.</td></tr>';
                 console.error(error);
             }
         }
